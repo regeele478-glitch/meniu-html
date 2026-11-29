@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meniu</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --line: #232b3a;
+    --text: #e8ecf4;
+    --muted: #7d879b;
+    --accent: #5ce1e6;
+    --accent-dim: rgba(92,225,230,.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shell {
+    width: 720px;
+    height: 540px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title { font-size: 18px; font-weight: 650; letter-spacing: .4px; }
+  .title span { color: var(--accent); }
+  .badge {
+    font-size: 11px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 20px;
+    padding: 4px 10px;
+  }
+  .tabs { display: flex; gap: 4px; padding: 12px 18px 0; }
+  .tab {
+    padding: 8px 16px; cursor: pointer;
+    color: var(--muted); border-bottom: 2px solid transparent;
+    font-size: 13px; user-select: none;
+  }
+  .tab.active { color: var(--accent); border-color: var(--accent); }
+  .body { flex: 1; padding: 18px 22px; overflow: hidden; }
+  .group { display: none; }
+  .group.active { display: block; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; margin-bottom: 8px;
+    border: 1px solid transparent; border-radius: 8px;
+    background: rgba(255,255,255,.02); cursor: pointer;
+    transition: background .12s, border-color .12s;
+  }
+  .row:hover { background: rgba(255,255,255,.045); }
+  .row.sel { border-color: var(--accent); background: var(--accent-dim); }
+  .label { display: flex; flex-direction: column; gap: 2px; }
+  .label b { font-weight: 600; }
+  .label small { color: var(--muted); font-size: 12px; }
+  .val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .val.off { color: var(--muted); }
+  .foot {
+    padding: 12px 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12px;
+    display: flex; justify-content: space-between;
+  }
+  kbd {
+    background: #1b2230; border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 6px; color: var(--text);
+  }
+  .toast {
+    position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%);
+    background: #1b2230; border: 1px solid var(--accent);
+    color: var(--accent); padding: 8px 16px; border-radius: 6px;
+    font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <div class="title">MENIU <span>//</span> principal</div>
+    <div class="badge">DUI · stream-proof</div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-group="g1">General</div>
+    <div class="tab" data-group="g2">Vehicul</div>
+    <div class="tab" data-group="g3">Sistem</div>
+  </div>
+  <div class="body">
+    <div class="group active" id="g1">
+      <div class="row sel" data-action="heal" data-val="Heal complet"><div class="label"><b>Heal</b><small>Refaci viața și armura</small></div><div class="val">EXEC</div></div>
+      <div class="row" data-action="teleport" data-val="Punctul curent"><div class="label"><b>Teleport</b><small>Salt la marker</small></div><div class="val">EXEC</div></div>
+      <div class="row" data-action="noclip" data-val="OFF"><div class="label"><b>Noclip</b><small>Mișcare liberă</small></div><div class="val off">OFF</div></div>
+      <div class="row" data-action="godmode" data-val="OFF"><div class="label"><b>Godmode</b><small>Fără damage</small></div><div class="val off">OFF</div></div>
+      <div class="row" data-action="clear" data-val="Clear"><div class="label"><b>Clear world</b><small>Îndepărtează obiectele</small></div><div class="val">EXEC</div></div>
+    </div>
+    <div class="group" id="g2">
+      <div class="row" data-action="spawn" data-val="Adder"><div class="label"><b>Spawn vehicul</b><small>Model: Adder</small></div><div class="val">EXEC</div></div>
+      <div class="row" data-action="engine" data-val="ON"><div class="label"><b>Motor</b><small>Pornit / oprit</small></div><div class="val">ON</div></div>
+      <div class="row" data-action="fix" data-val="Fix"><div class="label"><b>Repară</b><small>Revine la starea inițială</small></div><div class="val">EXEC</div></div>
+    </div>
+    <div class="group" id="g3">
+      <div class="row" data-action="fps" data-val="60"><div class="label"><b>FPS limit</b><small>Activ / inactiv</small></div><div class="val">60</div></div>
+      <div class="row" data-action="hud" data-val="OFF"><div class="label"><b>HUD</b><small>Ascunde elementele</small></div><div class="val off">OFF</div></div>
+      <div class="row" data-action="reconnect" data-val="Confirmă"><div class="label"><b>Reconnect</b><small>Reconectare la server</small></div><div class="val">EXEC</div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigare · <kbd>Enter</kbd> select · <kbd>Del</kbd> închide</span>
+    <span id="status">gata</span>
+  </div>
+  <div class="toast" id="toast">executed</div>
+</div>
+<script>
+(function () {
+  const tabs = [...document.querySelectorAll('.tab')];
+  const rows = [...document.querySelectorAll('.row')];
+  const groups = [...document.querySelectorAll('.group')];
+  const toast = document.getElementById('toast');
+  const status = document.getElementById('status');
+  let sel = 0;
+
+  function visibleRows() {
+    return rows.filter(r => r.closest('.group').classList.contains('active'));
+  }
+  function paint() {
+    const vr = visibleRows();
+    if (sel >= vr.length) sel = vr.length - 1;
+    rows.forEach(r => r.classList.remove('sel'));
+    if (vr[sel]) vr[sel].classList.add('sel');
+  }
+  function fire(row) {
+    const el = row.querySelector('.val');
+    if (el.textContent === 'OFF' || el.textContent === 'ON') {
+      const on = el.textContent === 'ON';
+      el.textContent = on ? 'OFF' : 'ON';
+      el.classList.toggle('off', on);
+    } else {
+      toast.textContent = row.dataset.action + ' · ' + row.dataset.val;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 900);
+    }
+    status.textContent = row.dataset.action;
+    if (window.parent) {
+      window.parent.postMessage({ type: 'dui_action', action: row.dataset.action, value: row.dataset.val }, '*');
+    }
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    groups.forEach(g => g.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.group).classList.add('active');
+    sel = 0; paint();
+  }));
+  rows.forEach(r => r.addEventListener('click', () => fire(r)));
+  window.addEventListener('keydown', e => {
+    const vr = visibleRows();
+    if (e.key === 'ArrowDown') { sel = (sel + 1) % vr.length; paint(); }
+    if (e.key === 'ArrowUp') { sel = (sel - 1 + vr.length) % vr.length; paint(); }
+    if (e.key === 'Enter' && vr[sel]) fire(vr[sel]);
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
